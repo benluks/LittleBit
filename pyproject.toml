@@ -7,7 +7,7 @@ name = "littlebit"
 version = "0.0.0"
 description = "Research implementation of LittleBit binary-weight factorization"
 requires-python = ">=3.10"
-dependencies = ["torch"]
+dependencies = ["torch", "safetensors", "transformers>=4.51.0"]
 
 [tool.setuptools.packages.find]
 where = ["."]
