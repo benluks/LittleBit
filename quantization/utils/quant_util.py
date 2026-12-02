@@ -13,7 +13,6 @@ import torch.nn as nn
 from safetensors import safe_open
 from transformers import AutoConfig, AutoModelForCausalLM
 
-from quantization.modules import LittleBitLinear
 
 __all__ = ['patch_inst', 'load_quantized_model', 'apply_littlebit_patch', 'get_quant_func_and_mod']
 
@@ -346,6 +345,8 @@ def load_quantized_model(model_path: str, quant_args, torch_dtype, device: str =
 
     del state_dict
     gc.collect()
+
+    from quantization.modules import LittleBitLinear
 
     # 4. Post-Process (Binarization Flag & casting)
     if was_unpacked:
